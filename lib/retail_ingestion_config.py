@@ -8,6 +8,18 @@ DATA_DIR = "/opt/airflow/data"
 # tasks use this path. TGT and Marts have their own paths below.
 SQL_DIR = "/opt/airflow/sql/silver"
 
+SQL_ROOT = "/opt/airflow/sql"
+PROOF_DIR = "/opt/airflow/proof"
+
+# ISO calendar seed used for DIM_YEAR .. DIM_DAY (not derived from fact dates).
+CALENDAR_SEED_FILE = f"{DATA_DIR}/calendar/iso_calendar_2026.csv"
+
+# Longest business-date range accepted by one backfill run.
+MAX_BACKFILL_DAYS = 31
+# Business days start at 00:00 local (Nepal) time; the DAG schedule and the
+# business date of scheduled/Backfill runs use this zone.
+BUSINESS_TIMEZONE = "Asia/Kathmandu"
+
 SNOWFLAKE_CONN_ID = "snowflake_default"
 
 DATABASE = "RETAIL_DB"
@@ -42,6 +54,9 @@ SILVER_LOAD_CONTROL = (
 
 TGT_SCHEMA = "TGT"
 TGT_SQL_DIR = "/opt/airflow/sql/tgt"
+TGT_LOAD_CONTROL = f"{DATABASE}.{TGT_SCHEMA}.TGT_LOAD_CONTROL"
+RECON_RESULT = f"{DATABASE}.{TGT_SCHEMA}.RECON_RESULT"
+RECON_SNAPSHOT = f"{DATABASE}.{TGT_SCHEMA}.RECON_SNAPSHOT"
 
 # --------------------------------------------------
 # MARTS LAYER
@@ -71,7 +86,7 @@ SOURCE_CONFIG = [
         "folder": "item_master",
         "table": "STG_ITEM_MASTER",
         "silver_table": "SILVER_ITEM_MASTER",
-        "silver_sql_file": "01_load_item_master.sql",
+        "silver_sql_file": "02_load_item_master.sql",
         "columns": [
             "ITEM_ID",
             "ITEM_NAME",
@@ -90,10 +105,12 @@ SOURCE_CONFIG = [
         "folder": "store_master",
         "table": "STG_STORE_MASTER",
         "silver_table": "SILVER_STORE_MASTER",
-        "silver_sql_file": "02_load_store_master.sql",
+        "silver_sql_file": "03_load_store_master.sql",
         "columns": [
             "STORE_ID",
             "STORE_NAME",
+            "DISTRICT_ID",
+            "DISTRICT_NAME",
             "REGION_ID",
             "REGION_NAME",
             "COUNTRY_ID",
@@ -104,11 +121,26 @@ SOURCE_CONFIG = [
         ],
     },
     {
+        "pattern": r"customer_master_[0-9]{8}\.csv",
+        "folder": "customer_master",
+        "table": "STG_CUSTOMER_MASTER",
+        "silver_table": "SILVER_CUSTOMER_MASTER",
+        "silver_sql_file": "04_load_customer_master.sql",
+        "columns": [
+            "CUSTOMER_ID",
+            "CUSTOMER_NAME",
+            "CITY",
+            "LOYALTY_TIER",
+            "REGISTRATION_DATE",
+            "ACTIVE_FLG",
+        ],
+    },
+    {
         "pattern": r"pos_sales_[0-9]{8}\.csv",
         "folder": "pos_sales",
         "table": "STG_POS_SALES",
         "silver_table": "SILVER_POS_SALES",
-        "silver_sql_file": "04_load_pos_sales.sql",
+        "silver_sql_file": "05_load_pos_sales.sql",
         "columns": [
             "TRANSACTION_ID",
             "LINE_NUMBER",
@@ -129,7 +161,7 @@ SOURCE_CONFIG = [
         "folder": "inventory_snapshot",
         "table": "STG_INVENTORY_SNAPSHOT",
         "silver_table": "SILVER_INVENTORY_SNAPSHOT",
-        "silver_sql_file": "05_load_inventory_snapshot.sql",
+        "silver_sql_file": "06_load_inventory_snapshot.sql",
         "columns": [
             "BUSINESS_DATE",
             "ITEM_ID",
@@ -145,28 +177,13 @@ SOURCE_CONFIG = [
         "folder": "price_snapshot",
         "table": "STG_PRICE_SNAPSHOT",
         "silver_table": "SILVER_PRICE_SNAPSHOT",
-        "silver_sql_file": "06_load_price_snapshot.sql",
+        "silver_sql_file": "07_load_price_snapshot.sql",
         "columns": [
             "BUSINESS_DATE",
             "ITEM_ID",
             "STORE_ID",
             "SELLING_PRICE_AMT",
             "UNIT_COST_AMT",
-        ],
-    },
-    {
-        "pattern": r"customer_master\.csv",
-        "folder": "customer_master",
-        "table": "STG_CUSTOMER_MASTER",
-        "silver_table": "SILVER_CUSTOMER_MASTER",
-        "silver_sql_file": "03_load_customer_master.sql",
-        "columns": [
-            "CUSTOMER_ID",
-            "CUSTOMER_NAME",
-            "CITY",
-            "LOYALTY_TIER",
-            "REGISTRATION_DATE",
-            "ACTIVE_FLG",
         ],
     },
 ]

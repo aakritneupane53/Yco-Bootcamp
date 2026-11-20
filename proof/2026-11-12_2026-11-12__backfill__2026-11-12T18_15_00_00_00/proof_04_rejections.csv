@@ -1,0 +1,6 @@
+FEED,BUSINESS_DATE,FILE_NAME,ROW_NUM,REJECT_CODE,REJECT_REASON
+INVENTORY_SNAPSHOT,2026-11-12,inventory_snapshot_20261112.csv,4,CONFLICTING_DUPLICATE_INVENTORY_SNAPSHOT,"The same BUSINESS_DATE, ITEM_ID, and STORE_ID occur with different normalized inventory values."
+INVENTORY_SNAPSHOT,2026-11-12,inventory_snapshot_20261112.csv,25,CONFLICTING_DUPLICATE_INVENTORY_SNAPSHOT,"The same BUSINESS_DATE, ITEM_ID, and STORE_ID occur with different normalized inventory values."
+POS_SALES,2026-11-12,pos_sales_20261112.csv,1,CONFLICTING_DUPLICATE_TRANSACTION_LINE,The same TRANSACTION_ID and LINE_NUMBER occur with different normalized transaction-line values.
+POS_SALES,2026-11-12,pos_sales_20261112.csv,13,CONFLICTING_DUPLICATE_TRANSACTION_LINE,The same TRANSACTION_ID and LINE_NUMBER occur with different normalized transaction-line values.
+POS_SALES,2026-11-12,pos_sales_20261112.csv,14,UNKNOWN_STORE_ID,STORE_ID does not exist in SILVER_STORE_MASTER; the POS row has an unknown store reference.

@@ -1,0 +1,14 @@
+FEED,BUSINESS_DATE,FILE_NAME,ROW_NUM,REJECT_CODE,REJECT_REASON
+CUSTOMER_MASTER,2026-11-10,customer_master_20261110.csv,13,DUPLICATE_SOURCE_RECORD,Exact duplicate CUSTOMER_ID record within the same source file; retained the first row.
+CUSTOMER_MASTER,2026-11-10,customer_master_20261110.csv,14,MISSING_CUSTOMER_ID,"CUSTOMER_ID is NULL, empty, or whitespace."
+INVENTORY_SNAPSHOT,2026-11-10,inventory_snapshot_20261110.csv,3,CONFLICTING_DUPLICATE_INVENTORY_SNAPSHOT,"The same BUSINESS_DATE, ITEM_ID, and STORE_ID occur with different normalized inventory values."
+INVENTORY_SNAPSHOT,2026-11-10,inventory_snapshot_20261110.csv,25,DUPLICATE_INVENTORY_SNAPSHOT,Exact duplicate inventory snapshot; retained the earliest source row.
+INVENTORY_SNAPSHOT,2026-11-10,inventory_snapshot_20261110.csv,26,UNKNOWN_ITEM_ID,ITEM_ID does not exist in SILVER_ITEM_MASTER.
+INVENTORY_SNAPSHOT,2026-11-10,inventory_snapshot_20261110.csv,27,NEGATIVE_INVENTORY_QTY,Inventory quantities must not be negative.
+ITEM_MASTER,2026-11-10,item_master_20261110.csv,9,DUPLICATE_ITEM_ID,EXACT_DUPLICATE_ITEM_ID_IN_FILE
+POS_SALES,2026-11-10,pos_sales_20261110.csv,13,DUPLICATE_TRANSACTION_LINE,Exact duplicate transaction line; retained the earliest source row.
+POS_SALES,2026-11-10,pos_sales_20261110.csv,14,NON_POSITIVE_SOLD_QTY,SOLD_QTY must be greater than zero.
+POS_SALES,2026-11-10,pos_sales_20261110.csv,15,UNKNOWN_ITEM_ID,ITEM_ID does not exist in SILVER_ITEM_MASTER; the POS row has an unknown item reference.
+PRICE_SNAPSHOT,2026-11-10,price_snapshot_20261110.csv,25,DUPLICATE_BUSINESS_KEY,"An identical record exists for the same business key. The first row, ordered by source file and row number, is retained."
+PRICE_SNAPSHOT,2026-11-10,price_snapshot_20261110.csv,26,UNKNOWN_ITEM_ID,ITEM_ID does not exist in SILVER_ITEM_MASTER.
+STORE_MASTER,2026-11-10,store_master_20261110.csv,4,DUPLICATE_STORE_ID,EXACT_DUPLICATE_STORE_ID_IN_FILE

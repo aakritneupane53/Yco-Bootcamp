@@ -70,7 +70,12 @@ tmp/
 temp/
 
 
-# Keep directory structure if needed
+# Pipeline source data and backfill proof ARE part of the project.
+!data/*.csv
+!data/calendar/*.csv
+!proof/**/*.csv
+# ...except stray local copies, which the DAG ignores anyway.
+data/* copy.csv
 
 
 # ==========================================
@@ -121,3 +126,13 @@ htmlcov/
 *.bak
 *.tmp
 *.old
+
+# Local backups (not part of the project)
+legacy/
+logs/
+proofs/
+retail_source_data/
+AGETS.md
+PROJECT_ANALYSIS.md
+Retail Medallion Data Pipeline — Requirements Document.md
+SESSION_PROGRESS.md

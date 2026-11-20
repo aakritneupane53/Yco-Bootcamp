@@ -1,0 +1,7 @@
+store_id,store_name,district_id,district_name,region_id,region_name,country_id,country_name,city,store_type,active_flg
+S001,Kathmandu Central,DST01,Kathmandu,REG01,Bagmati,NP,Nepal,Kathmandu,SUPERMARKET,1
+S002,Pokhara Lakeside,DST03,Kaski,REG02,Gandaki,NP,Nepal,Pokhara,SUPERMARKET,1
+S003,Lalitpur Express,DST02,Lalitpur,REG01,Bagmati,NP,Nepal,Lalitpur,EXPRESS,1
+S004,Bhaktapur Square,DST04,Bhaktapur,REG01,Bagmati,NP,Nepal,Bhaktapur,SUPERMARKET,1
+S005,Kirtipur Mart,DST02,Lalitpur,REG01,Bagmati,NP,Nepal,Kirtipur,EXPRESS,1
+S006,Butwal Center,DST05,Rupandehi,REG03,Lumbini,NP,Nepal,Butwal,SUPERMARKET,1

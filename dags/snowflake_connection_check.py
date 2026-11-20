@@ -1,6 +1,7 @@
 
 from datetime import datetime
 import logging
+from pathlib import Path
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
@@ -14,16 +15,8 @@ def check_snowflake_connection():
         snowflake_conn_id="snowflake_default"
     )
 
-    # Execute a test query
-    query = """
-        SELECT
-            CURRENT_USER(),
-            CURRENT_ROLE(),
-            CURRENT_DATABASE(),
-            CURRENT_SCHEMA(),
-            CURRENT_WAREHOUSE(),
-            CURRENT_VERSION()
-    """
+    # Execute the shared test query (same file as the main DAG's first task)
+    query = Path("/opt/airflow/sql/control/connection_test.sql").read_text(encoding="utf-8")
 
     result = hook.get_first(query)
 

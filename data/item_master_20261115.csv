@@ -1,0 +1,23 @@
+item_id,item_name,subcategory_id,subcategory_name,category_id,category_name,brand_id,brand_name,unit_of_measure,active_flg
+I001,Basmati Rice 5kg,SUB01,Rice & Grains,CAT01,Grocery,BR01,Himalayan Foods,BAG,1
+I002,Wheat Flour 2kg,SUB01,Rice & Grains,CAT01,Grocery,BR02,Daily Choice,BAG,1
+I003,Potato Chips 120g,SUB02,Snacks,CAT01,Grocery,BR02,Daily Choice,PACK,1
+I004,Chocolate Biscuits,SUB02,Snacks,CAT01,Grocery,BR01,Himalayan Foods,PACK,1
+I005,Face Wash 150ml,SUB03,Skin Care,CAT02,Personal Care,BR03,FreshGlow,BOTTLE,1
+I006,Body Lotion 200ml,SUB03,Skin Care,CAT02,Personal Care,BR03,FreshGlow,BOTTLE,1
+I007,Dishwashing Liquid 500ml,SUB04,Cleaning,CAT03,Household,BR04,HomeBright,BOTTLE,1
+I008,Floor Cleaner 1L,SUB04,Cleaning,CAT03,Household,BR04,HomeBright,BOTTLE,1
+I009,Green Tea 100g,SUB05,Beverages,CAT01,Grocery,BR05,Everest Drinks,PACK,1
+I010,Instant Coffee 50g,SUB05,Beverages,CAT01,Grocery,BR07,Himalayan Java,JAR,1
+I011,Mango Juice 1L,SUB05,Beverages,CAT01,Grocery,BR02,Daily Choice,BOTTLE,1
+I012,Red Lentils 1kg,SUB07,Pulses & Lentils,CAT01,Grocery,BR01,Himalayan Foods,BAG,1
+I013,Herbal Shampoo 400ml,SUB06,Hair Care,CAT02,Personal Care,BR06,SilkCare,BOTTLE,1
+I014,Coconut Hair Oil 200ml,SUB06,Hair Care,CAT02,Personal Care,BR06,SilkCare,BOTTLE,1
+I015,Laundry Detergent 1kg,SUB04,Cleaning,CAT03,Household,BR04,HomeBright,BAG,1
+I016,Toilet Cleaner 500ml,SUB04,Cleaning,CAT03,Household,BR04,HomeBright,BOTTLE,0
+I017,Mustard Oil 1L,SUB08,Edible Oils,CAT01,Grocery,BR01,Himalayan Foods,BOTTLE,1
+I018,Toothpaste 150g,SUB09,Oral Care,CAT02,Personal Care,BR08,BrightSmile,TUBE,1
+I019,Hand Sanitizer 250ml,SUB10,Hygiene,CAT02,Personal Care,BR03,FreshGlow,BOTTLE,1
+I020,Instant Noodles 70g,SUB02,Snacks,CAT01,Grocery,BR02,Daily Choice,PACK,1
+I021,Garbage Bags 30pc,SUB04,Cleaning,CAT03,Household,BR04,HomeBright,ROLL,1
+I022,Sugar 1kg,SUB01,Rice & Grains,CAT01,Grocery,BR01,Himalayan Foods,BAG,1

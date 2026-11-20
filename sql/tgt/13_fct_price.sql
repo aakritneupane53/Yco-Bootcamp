@@ -2,8 +2,8 @@
 -- price-change events. A new row is also created when the applicable SCD2
 -- item/store version changes, even when the numeric price remains unchanged.
 -- The next event closes the previous effective period.
-MERGE INTO RETAIL_DB.TGT.FCT_PRICE T
-USING (
+-- 1. Price-change events recomputed from every Silver snapshot.
+CREATE OR REPLACE TEMP TABLE RETAIL_DB.TGT.TMP_FCT_PRICE_EVENTS AS
     WITH BASE AS (
         SELECT BUSINESS_DATE, ITEM_ID, STORE_ID, SELLING_PRICE_AMT, UNIT_COST_AMT,
                SRC_SYS_C, BATCH_ID
@@ -69,8 +69,19 @@ USING (
         COALESCE(DATEADD(DAY, -1, NEXT_EFF_FROM_DT), '9999-12-31'::DATE) AS EFF_TO_DT,
         IFF(NEXT_EFF_FROM_DT IS NULL, TRUE, FALSE) AS ACTIVE_FLG,
         SRC_SYS_C, BATCH_ID
-    FROM VERSIONED
-) S
+    FROM VERSIONED;
+
+-- 2. Remove event rows that are no longer events (e.g. the first event moved to
+--    an earlier date after a backfill, or an SCD2 key changed).
+DELETE FROM RETAIL_DB.TGT.FCT_PRICE T
+WHERE NOT EXISTS (
+    SELECT 1 FROM RETAIL_DB.TGT.TMP_FCT_PRICE_EVENTS S
+    WHERE S.ITEM_KY = T.ITEM_KY AND S.STORE_KY = T.STORE_KY AND S.DAY_KY = T.DAY_KY
+);
+
+-- 3. Upsert the events with their effective periods.
+MERGE INTO RETAIL_DB.TGT.FCT_PRICE T
+USING RETAIL_DB.TGT.TMP_FCT_PRICE_EVENTS S
 ON T.ITEM_KY = S.ITEM_KY AND T.STORE_KY = S.STORE_KY AND T.DAY_KY = S.DAY_KY
 WHEN MATCHED THEN UPDATE SET
     T.SELLING_PRICE_AMT = S.SELLING_PRICE_AMT,
@@ -89,3 +100,5 @@ WHEN NOT MATCHED THEN INSERT (
     S.ACTIVE_FLG, S.EFF_FROM_DT, S.EFF_TO_DT, S.SRC_SYS_C, S.BATCH_ID,
     CURRENT_TIMESTAMP(), CURRENT_TIMESTAMP()
 );
+
+DROP TABLE IF EXISTS RETAIL_DB.TGT.TMP_FCT_PRICE_EVENTS;
